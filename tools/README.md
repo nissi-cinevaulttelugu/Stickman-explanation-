@@ -142,7 +142,7 @@ Upstream is Apache-2.0. See `tools/rea-video/LICENSE` and `NOTICE`. The README n
 
 - Backend: `backend/` (Python, managed with `uv`; `uv.lock` pins the dependencies).
 - Desktop app: `electron/` (`bun` lockfile present).
-- Voice cloning: give a clean reference recording, then generate speech. Quality tips: `docs/audio-quality.md`.
+- Voice cloning: step-by-step guide for your own voice in `voicestudio/CLONE_STEPS.md`. Quality tips: `voicestudio/docs/audio-quality.md`.
 
 Licence: AGPL-3.0 (see `voicestudio/LICENSE`). Before cloning anyone's voice, get their consent.
 
