@@ -22,7 +22,10 @@ INK = (30, 30, 30)
 ACCENT = (0, 122, 204)
 PAD = 0.5  # seconds of silence after each scene
 
-script = json.load(open(os.path.join(ROOT, "script.json"), encoding="utf-8"))
+SCRIPT = os.environ.get("SCRIPT", "script.json")
+AUDIO_DIR = os.environ.get("AUDIO_DIR", "audio")
+PREFIX = os.environ.get("PREFIX", "")
+script = json.load(open(os.path.join(ROOT, SCRIPT), encoding="utf-8"))
 
 
 def font(size, bold=False):
@@ -98,8 +101,9 @@ BRANDS = {
 # ---------- long video ----------
 clips, chapters, t = [], [], 0.0
 for i, sc in enumerate(script["scenes"]):
-    sc.update({"brand": BRANDS[sc["id"]][0], "sub": BRANDS[sc["id"]][1]})
-    wav = os.path.join(ROOT, "audio", sc["id"] + ".wav")
+    sc.setdefault("brand", BRANDS.get(sc["id"], ("", ""))[0])
+    sc.setdefault("sub", BRANDS.get(sc["id"], ("", ""))[1])
+    wav = os.path.join(ROOT, AUDIO_DIR, sc["id"] + ".wav")
     dur = wav_len(wav) + PAD
     png = os.path.join(TMP, f"long_{sc['id']}.png")
     scene_image(sc, i, len(script["scenes"]), 1280, 720).save(png)
@@ -114,7 +118,7 @@ for i, sc in enumerate(script["scenes"]):
 
 lst = os.path.join(TMP, "long_list.txt")
 open(lst, "w").write("".join(f"file '{c}'\n" for c in clips))
-long_mp4 = os.path.join(OUT, "long.mp4")
+long_mp4 = os.path.join(OUT, f"long{PREFIX}.mp4")
 subprocess.run([FF, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
                 "-c", "copy", long_mp4], check=True)
 
@@ -125,7 +129,7 @@ def ts(sec):
 
 
 chapter_lines = "\n".join(f"{ts(sec)} {name}" for sec, name in chapters)
-TITLE_LONG = "January 2027 Upcoming Phones: iQOO 16, Xiaomi 18 Pro, Reno 17, Realme 17 Ultra & More (Telugu)"
+TITLE_LONG = os.environ.get("TITLE_LONG") or "January 2027 Upcoming Phones: iQOO 16, Xiaomi 18 Pro, Reno 17, Realme 17 Ultra & More (Telugu)"
 DESC_LONG = f"""{TITLE_LONG}
 
 జనవరి 2027 లో రాబోయే స్మార్ట్‌ఫోన్లు ఏమిటి? ఈ వీడియోలో లాంచ్ తేదీలు, expected ఫీచర్లు, అంచనా ధరలు చూడండి.
@@ -141,7 +145,7 @@ Phones covered: iQOO 16, iQOO 16s, Xiaomi 18 Pro, OPPO Reno 17 series, Realme 17
 
 #Upcoming Mobiles #January2027 #UpcomingSmartphones #MobileLaunches #SmartphoneNews #TechNewsTelugu #Telugu
 """
-open(os.path.join(OUT, "long_seo.txt"), "w", encoding="utf-8").write(DESC_LONG)
+open(os.path.join(OUT, f"long{PREFIX}_seo.txt"), "w", encoding="utf-8").write(DESC_LONG)
 
 # ---------- thumbnail ----------
 th = Image.new("RGB", (1280, 720), (20, 24, 40))
@@ -157,7 +161,7 @@ th.save(os.path.join(OUT, "thumbnail.jpg"), quality=92)
 
 # ---------- short (9:16) ----------
 sh = script["short"]
-sh_wav = os.path.join(ROOT, "audio", "short.wav")
+sh_wav = os.path.join(ROOT, AUDIO_DIR, "short.wav")
 sh_dur = wav_len(sh_wav) + PAD
 short_png = os.path.join(TMP, "short.png")
 img = Image.new("RGB", (1080, 1920), BG)

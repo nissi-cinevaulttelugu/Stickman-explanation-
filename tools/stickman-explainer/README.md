@@ -7,3 +7,7 @@ Builds a stickman-style Telugu explainer (16:9 long video + 9:16 Short), a thumb
 
 The narration in this repo was generated with a stock Telugu voice, not a clone of anyone's voice.
 Content is based on leaks and rumours from a public video; launch dates marked "confirmed" follow that video.
+
+Full-length version (10 chapters, about 7 min):
+
+    SCRIPT=script_full.json AUDIO_DIR=audio_full PREFIX=_full python build.py
