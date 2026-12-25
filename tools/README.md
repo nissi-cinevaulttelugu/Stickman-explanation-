@@ -5,6 +5,7 @@ This folder holds video-analysis tools that were added to this repository from t
 ## Quick summary (తెలుగు)
 
 - **`rea-video/`** — ఒక వీడియో ఎలా తయారు చేశారో ప్రతి షాట్ వారీగా reverse engineer చేసే CLI + AI agent skill. ప్రతి షాట్ "real footage / AI / 3D / code render / screen recording" లో ఏది అనేది చెప్పి, దాన్ని ఎలా recreate చేయాలో plan ఇస్తుంది.
+- **`voicestudio/`** — AI voice studio (voice clone, dubbing, narration). Source add ayyindi.
 - **`stickman-video-director/`** — ప్రస్తుతం add కాలేదు. ఆ archive 1.2 GB ఉంది, Arena ఈ sandbox కి 100 MB వరకే transfer చేయగలదు. వివరాలు కింద "Pending" లో ఉన్నాయి.
 
 ## 1. rea-video
@@ -126,9 +127,28 @@ Copied from the archive `rea-video-main.zip` (the upstream project at `JuneYaooo
 
 Upstream is Apache-2.0. See `tools/rea-video/LICENSE` and `NOTICE`. The README notes that the upstream project does not issue any cryptocurrency token.
 
+## 2. VoiceStudio (AI voice studio)
+
+**What it is:** A local AI voice studio: voice cloning from a reference recording, voice design from a text description, video dubbing, dictation, transcription and narration in 646 languages. It runs on your own device (desktop Electron app, backend, and native mobile clients).
+
+**Where it is:** `voicestudio/` (source of `VoiceStudio-main.zip`), plus `voicestudio/android-mobile-extras/` (quickstart, APK build workflow and mobile README from `VoiceStudio-Android-Mobile-Ready.zip`). The two archives were otherwise nearly identical.
+
+**Not included:**
+
+- `tests/` (about 13 MB) and media files over 1 MB (demo GIF/MP4 and large screenshots). The upstream repo has them.
+- Model weights are not in the repo; they are downloaded by the app (see the upstream docs).
+
+**Quick start (from the upstream README, see `voicestudio/README.md`):**
+
+- Backend: `backend/` (Python, managed with `uv`; `uv.lock` pins the dependencies).
+- Desktop app: `electron/` (`bun` lockfile present).
+- Voice cloning: give a clean reference recording, then generate speech. Quality tips: `docs/audio-quality.md`.
+
+Licence: AGPL-3.0 (see `voicestudio/LICENSE`). Before cloning anyone's voice, get their consent.
+
 ---
 
-## 2. stickman-video-director (Pending)
+## 3. stickman-video-director (Pending)
 
 This archive (`stickman-video-director-main.zip`, about 1.2 GB) has **not been added yet**. The Drive connector can only transfer files up to 100 MB into the sandbox, so the contents could not be read or committed.
 
