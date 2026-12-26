@@ -160,6 +160,20 @@ Licence: AGPL-3.0 (see `voicestudio/LICENSE`). Before cloning anyone's voice, ge
 
 ---
 
+## 5. 302.AI Lip Sync (talking photo)
+
+**What it is:** An open-source Next.js app (302.AI "AI Talking Photo"). You upload a clear front-facing portrait and an audio file; it generates the mouth movement from the audio and returns a video of the photo speaking. Licence: AGPL-3.0.
+
+**Where it is:** `302-lipsync/` (source of `302_lipsync-main.zip`). Only the source is kept. `.env.prod` and `.env.test` were left out because they contain an API key field.
+
+**Why it can't run in this sandbox:** the lip-sync itself runs through the 302.AI online API (`NEXT_PUBLIC_302_API_KEY`, paid, needs an account). The sandbox can't reach 302.ai, so it can't be run or tested here.
+
+**To run it:** follow `302-lipsync/README.md`. Set your own `.env` from `.env.example` (put your API key there, never in Git), then `pnpm install` and `pnpm run dev`.
+
+**Possible use for the presenter:** a front-facing portrait of the presenter (from the character sheet) plus narration audio could give a talking-head clip for the explainer.
+
+---
+
 ## 4. stickman-video-director (Pending)
 
 This archive (`stickman-video-director-main.zip`, about 1.2 GB) has **not been added yet**. The Drive connector can only transfer files up to 100 MB into the sandbox, so the contents could not be read or committed.
