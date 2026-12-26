@@ -1,6 +1,6 @@
-# Stickman explainer builder
+# Presenter explainer builder
 
-Builds a stickman-style Telugu explainer (16:9 long video + 9:16 Short), a thumbnail and SEO text.
+Builds a Telugu explainer with a presenter character (16:9 long video + 9:16 Short), a thumbnail and SEO text.
 
 1. Generate narration WAVs with the voice you want into `videos/audio/` (names: `s1`, `s3`..`s9`, `short`; see `script.json`).
 2. `python build.py` (needs pillow, numpy, imageio-ffmpeg) writes `videos/out/`.

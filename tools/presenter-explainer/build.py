@@ -1,4 +1,4 @@
-"""Build the stickman explainer (long 16:9 + Short 9:16), thumbnail and SEO text.
+"""Build the presenter explainer (long 16:9 + Short 9:16), thumbnail and SEO text.
 
 Inputs : videos/script.json, videos/audio/*.wav (from generate_speech)
 Outputs: videos/out/long.mp4, videos/out/short.mp4, videos/out/thumbnail.jpg,
@@ -38,25 +38,6 @@ def wav_len(path):
         return w.getnframes() / float(w.getframerate())
 
 
-def stickman(d, x, y, s=1.0, pointing=False, color=None):
-    """Draw a simple stick figure with its feet at (x, y)."""
-    INK_ = color or INK
-    head_r = int(38 * s)
-    hy = y - int(230 * s)
-    d.ellipse([x - head_r, hy - head_r, x + head_r, hy + head_r], outline=INK_, width=int(7 * s))
-    d.line([x, hy + head_r, x, y - int(110 * s)], fill=INK_, width=int(8 * s))  # body
-    d.line([x, y - int(110 * s), x - int(60 * s), y], fill=INK_, width=int(8 * s))  # left leg
-    d.line([x, y - int(110 * s), x + int(60 * s), y], fill=INK_, width=int(8 * s))  # right leg
-    sh = y - int(180 * s)
-    d.line([x, sh, x - int(70 * s), sh + int(60 * s)], fill=INK_, width=int(8 * s))  # left arm
-    if pointing:
-        d.line([x, sh, x + int(120 * s), sh - int(60 * s)], fill=INK_, width=int(8 * s))
-    else:
-        d.line([x, sh, x + int(70 * s), sh + int(60 * s)], fill=INK_, width=int(8 * s))
-    # smile
-    d.arc([x - int(18 * s), hy - int(5 * s), x + int(18 * s), hy + int(22 * s)], 20, 160, fill=INK_, width=int(4 * s))
-
-
 def presenter(img, cx, base_y, height):
     """Paste the presenter character (transparent PNG cut from the character sheet).
 
@@ -84,7 +65,7 @@ def scene_image(scene, idx, total, w, h):
     # title + chapter
     d.text((w / 2, 60 * s), scene["title"], font=font(int(46 * s), True), fill=INK, anchor="mm")
     d.text((w / 2, 115 * s), scene["chapter"], font=font(int(28 * s)), fill=ACCENT, anchor="mm")
-    # stickman presenter
+    # presenter character
     presenter(img, w * 0.28, h * 0.86, h * 0.66)
     # phone with the scene's brand
     brand, sub = scene.get("brand", ""), scene.get("sub", "")
