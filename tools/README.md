@@ -6,7 +6,6 @@ This folder holds video-analysis tools that were added to this repository from t
 
 - **`rea-video/`** — ఒక వీడియో ఎలా తయారు చేశారో ప్రతి షాట్ వారీగా reverse engineer చేసే CLI + AI agent skill. ప్రతి షాట్ "real footage / AI / 3D / code render / screen recording" లో ఏది అనేది చెప్పి, దాన్ని ఎలా recreate చేయాలో plan ఇస్తుంది.
 - **`voicestudio/`** — AI voice studio (voice clone, dubbing, narration). Source add ayyindi.
-- **`stickman-video-director/`** — ప్రస్తుతం add కాలేదు. ఆ archive 1.2 GB ఉంది, Arena ఈ sandbox కి 100 MB వరకే transfer చేయగలదు. వివరాలు కింద "Pending" లో ఉన్నాయి.
 
 ## 1. rea-video
 
@@ -160,7 +159,7 @@ Licence: AGPL-3.0 (see `voicestudio/LICENSE`). Before cloning anyone's voice, ge
 
 ---
 
-## 5. 302.AI Lip Sync (talking photo)
+## 4. 302.AI Lip Sync (talking photo)
 
 **What it is:** An open-source Next.js app (302.AI "AI Talking Photo"). You upload a clear front-facing portrait and an audio file; it generates the mouth movement from the audio and returns a video of the photo speaking. Licence: AGPL-3.0.
 
@@ -169,19 +168,3 @@ Licence: AGPL-3.0 (see `voicestudio/LICENSE`). Before cloning anyone's voice, ge
 **Why it can't run in this sandbox:** the lip-sync itself runs through the 302.AI online API (`NEXT_PUBLIC_302_API_KEY`, paid, needs an account). The sandbox can't reach 302.ai, so it can't be run or tested here.
 
 **To run it:** follow `302-lipsync/README.md`. Set your own `.env` from `.env.example` (put your API key there, never in Git), then `pnpm install` and `pnpm run dev`.
-
-**Possible use for the presenter:** a front-facing portrait of the presenter (from the character sheet) plus narration audio could give a talking-head clip for the explainer.
-
----
-
-## 4. stickman-video-director (Pending)
-
-This archive (`stickman-video-director-main.zip`, about 1.2 GB) has **not been added yet**. The Drive connector can only transfer files up to 100 MB into the sandbox, so the contents could not be read or committed.
-
-To add it, one of these works:
-
-1. Share a smaller archive (for example, source only, without media, under 100 MB), or
-2. Share a GitHub link to the project, or
-3. Upload the project folder to the repository directly.
-
-Once it is available, it will go under `tools/stickman-video-director/` with its own explanation section here.
