@@ -148,7 +148,19 @@ Licence: AGPL-3.0 (see `voicestudio/LICENSE`). Before cloning anyone's voice, ge
 
 ---
 
-## 3. stickman-video-director (Pending)
+## 3. Openjutsu (character swap for video)
+
+**What it is:** An open-source character and object swap for video. Give it a video and a character photo; the main person in the video is replaced by your character, while the camera, cuts, motion and soundtrack stay. Runs on your own NVIDIA GPU with ComfyUI and open-weight models (MiniMax H3, SAM 3.1, Qwen3-VL 8B).
+
+**Where it is:** `openjutsu/` (source of `openjutsu-main.zip`). The 9 MB demo video is left out.
+
+**Why it can't run in this sandbox:** it needs an NVIDIA GPU, ComfyUI, and tens of GB of models from HuggingFace. The sandbox has no GPU and no HuggingFace access.
+
+**To run it:** follow `openjutsu/README.md` (Requirements, Models, Run it locally). On Windows, `start_openjutsu.bat` does most of the setup.
+
+---
+
+## 4. stickman-video-director (Pending)
 
 This archive (`stickman-video-director-main.zip`, about 1.2 GB) has **not been added yet**. The Drive connector can only transfer files up to 100 MB into the sandbox, so the contents could not be read or committed.
 
