@@ -15,6 +15,7 @@ TMP = os.path.join(ROOT, "tmp")
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(TMP, exist_ok=True)
 FF = imageio_ffmpeg.get_ffmpeg_exe()
+PRESENTER = os.path.join(ROOT, "assets", "presenter_fullbody.png")
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 BG = (246, 246, 241)
@@ -56,6 +57,17 @@ def stickman(d, x, y, s=1.0, pointing=False, color=None):
     d.arc([x - int(18 * s), hy - int(5 * s), x + int(18 * s), hy + int(22 * s)], 20, 160, fill=INK_, width=int(4 * s))
 
 
+def presenter(img, cx, base_y, height):
+    """Paste the presenter character (transparent PNG cut from the character sheet).
+
+    cx: horizontal centre, base_y: feet line, height: figure height in pixels.
+    """
+    pic = Image.open(PRESENTER).convert("RGBA")
+    width = int(pic.width * height / pic.height)
+    pic = pic.resize((width, int(height)), Image.LANCZOS)
+    img.paste(pic, (int(cx - width / 2), int(base_y - height)), pic)
+
+
 def phone(d, x, y, w, h, brand, sub):
     d.rounded_rectangle([x, y, x + w, y + h], radius=int(w * 0.12), fill=(40, 40, 46), outline=INK, width=6)
     d.rounded_rectangle([x + w * 0.08, y + h * 0.1, x + w * 0.92, y + h * 0.86], radius=12, fill=(255, 255, 255))
@@ -73,7 +85,7 @@ def scene_image(scene, idx, total, w, h):
     d.text((w / 2, 60 * s), scene["title"], font=font(int(46 * s), True), fill=INK, anchor="mm")
     d.text((w / 2, 115 * s), scene["chapter"], font=font(int(28 * s)), fill=ACCENT, anchor="mm")
     # stickman presenter
-    stickman(d, int(w * 0.28), int(h * 0.82), s=1.25 * s, pointing=True)
+    presenter(img, w * 0.28, h * 0.86, h * 0.66)
     # phone with the scene's brand
     brand, sub = scene.get("brand", ""), scene.get("sub", "")
     if brand:
@@ -150,9 +162,9 @@ open(os.path.join(OUT, f"long{PREFIX}_seo.txt"), "w", encoding="utf-8").write(DE
 # ---------- thumbnail ----------
 th = Image.new("RGB", (1280, 720), (20, 24, 40))
 td = ImageDraw.Draw(th)
+presenter(th, 230, 700, 600)  # draw first so the title text sits on top
 td.text((640, 120), "JAN 2027", font=font(130, True), fill=(255, 205, 40), anchor="mm")
 td.text((640, 225), "UPCOMING PHONES", font=font(70, True), fill=(255, 255, 255), anchor="mm")
-stickman(td, 230, 700, s=1.5, pointing=True, color=(255, 255, 255))
 td.rounded_rectangle([560, 330, 1200, 660], radius=34, fill=(255, 255, 255))
 for i, name in enumerate(["iQOO 16", "Xiaomi 18 Pro", "Reno 17", "Redmi Note 17", "Realme 17 Ultra"]):
     td.text((880, 380 + i * 52), name, font=font(40, True), fill=INK, anchor="mm")
@@ -168,7 +180,7 @@ img = Image.new("RGB", (1080, 1920), BG)
 d = ImageDraw.Draw(img)
 d.text((540, 140), "JAN 2027", font=font(110, True), fill=INK, anchor="mm")
 d.text((540, 260), "Upcoming Phones", font=font(70, True), fill=ACCENT, anchor="mm")
-stickman(d, 300, 1300, s=2.2, pointing=True)
+presenter(img, 300, 1560, 1000)
 phone(d, 560, 800, 400, 760, "iQOO 16", "Jan 7")
 for i, line in enumerate(["Jan 5: Redmi Note 17", "Jan 7: Xiaomi 18 Pro", "Jan 7: Reno 17", "Mid Jan: Realme 17 Ultra"]):
     d.text((540, 1650 + i * 55), line, font=font(40, True), fill=INK, anchor="mm")
