@@ -10,3 +10,7 @@ Mee face reference nundi generate chesina character images. Anni videos lo ee sa
 ## Rules
 - Naa face kaadu aythe, aa vyakti consent lekunda images cheyyakudadu.
 - Kottha image cheyyali ante, eppudu `master/front_portrait.png` ni reference ga vaadali. Face same undaali.
+
+## Status
+- **Approved** (mee approval tarvata). `master/front_portrait.png` ni official character ga vaadali.
+- Future videos lo ee portrait + `poses/` images use cheyyali.
